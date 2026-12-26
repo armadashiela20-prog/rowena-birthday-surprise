@@ -1,0 +1,645 @@
+
+/* =========================================
+   ROWENA'S BIRTHDAY WEBSITE
+   PINK COQUETTE THEME 🎀
+========================================= */
+
+:root {
+    --pink: #f7cddd;
+    --rose: #bd6689;
+    --deep: #914765;
+    --cream: #fffafc;
+    --pale: #fff0f5;
+    --line: #f0c5d6;
+    --shadow: 0 16px 45px rgba(160, 86, 117, .13);
+}
+
+/* =========================================
+   GENERAL SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--deep);
+    font-family: Georgia, "Times New Roman", serif;
+
+    background:
+        radial-gradient(circle at 12% 15%, #fff 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 22%, #fff 0 3px, transparent 4px),
+        linear-gradient(145deg, #fff8fb, #fce5ef 55%, #fff5f8);
+
+    background-size: 70px 70px, 90px 90px, auto;
+}
+
+/* =========================================
+   MAIN PAGE CONTAINER
+========================================= */
+
+.page-shell {
+    width: min(100%, 760px);
+    padding: 38px 28px;
+
+    text-align: center;
+
+    border: 1px solid #f5d6e2;
+    border-radius: 28px;
+
+    background: rgba(255, 250, 252, .92);
+    box-shadow: var(--shadow);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.page-shell::before,
+.page-shell::after {
+    content: "✧";
+    position: absolute;
+    color: #e9a9c2;
+    font-size: 25px;
+}
+
+.page-shell::before {
+    top: 16px;
+    left: 20px;
+}
+
+.page-shell::after {
+    right: 20px;
+    bottom: 16px;
+}
+
+/* =========================================
+   HEADINGS AND TEXT
+========================================= */
+
+.eyebrow {
+    letter-spacing: 3px;
+    font: 11px Arial, sans-serif;
+    color: #bd7894;
+}
+
+.bow {
+    font-size: 48px;
+    margin: 5px 0 8px;
+}
+
+h1 {
+    color: var(--deep);
+    font-size: clamp(38px, 8vw, 66px);
+    line-height: 1.05;
+    margin: 12px 0;
+    font-weight: normal;
+}
+
+h1 span {
+    color: #d77fa2;
+    font-style: italic;
+}
+
+.page-title {
+    font-size: clamp(34px, 6vw, 48px);
+}
+
+.intro {
+    max-width: 510px;
+    margin: 12px auto 24px;
+    color: #98647a;
+    font: 15px/1.7 Arial, sans-serif;
+}
+
+/* =========================================
+   HOME PAGE PHOTO
+========================================= */
+
+.hero-photo {
+    width: 190px;
+    height: 190px;
+    margin: 15px auto 22px;
+
+    border: 8px solid white;
+    outline: 1px solid var(--line);
+    border-radius: 50%;
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    display: grid;
+    place-items: center;
+    background: #f9dce8;
+    color: #a85d7d;
+    font: 13px/1.5 Arial;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.main-button,
+.soft-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 22px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    font: 14px Arial, sans-serif;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.main-button {
+    background: #d987a8;
+    color: white;
+    box-shadow: 0 7px 18px #d987a84a;
+}
+
+.soft-button {
+    background: #fbe5ee;
+    color: #a45676;
+    border: 1px solid #f1cada;
+}
+
+.main-button:hover,
+.soft-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   SMALL FOOTER TEXT
+========================================= */
+
+.tiny-note {
+    color: #b88a9d;
+    font: 11px/1.6 Arial, sans-serif;
+    margin-top: 22px;
+}
+
+/* =========================================
+   BIRTHDAY CAKE PAGE
+========================================= */
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status-message {
+    min-height: 25px;
+    color: #b45f83;
+    font-style: italic;
+}
+
+.cake-area {
+    width: 260px;
+    margin: 26px auto 12px;
+    position: relative;
+    height: 220px;
+}
+
+.candles {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 27px;
+}
+
+.candle {
+    width: 13px;
+    height: 65px;
+    border-radius: 5px 5px 2px 2px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #fff 0 7px,
+            #e99cba 7px 13px
+        );
+
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 23px;
+    left: -1px;
+    top: -25px;
+    border-radius: 60% 40% 60% 40%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 70%,
+            #fff7b0 0 20%,
+            #ffb64f 45%,
+            #ff8b65 75%
+        );
+
+    transform: rotate(2deg);
+    filter: drop-shadow(0 0 7px #ffb65c);
+    animation: flicker .7s infinite alternate;
+}
+
+@keyframes flicker {
+    to {
+        transform: rotate(-7deg) scale(.9);
+    }
+}
+
+.cake-area.blown .flame {
+    display: none;
+}
+
+.cake-top {
+    position: absolute;
+    top: 61px;
+    left: 25px;
+    width: 210px;
+    height: 35px;
+    border-radius: 50%;
+    background: #fff0f5;
+    border: 2px solid #eab0c7;
+    z-index: 1;
+}
+
+.cake-body {
+    position: absolute;
+    top: 77px;
+    left: 30px;
+    width: 200px;
+    height: 91px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #eaa0bc,
+            #f5c1d3,
+            #e89ab8
+        );
+
+    border-radius: 8px 8px 18px 18px;
+    box-shadow: inset 0 -12px #d97fa3;
+}
+
+.icing-drip {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    border-radius: 50%;
+    background: #fff0f5;
+    border-bottom: 2px solid #eab0c7;
+}
+
+.cake-heart {
+    position: absolute;
+    top: 36px;
+    left: 0;
+    right: 0;
+    color: white;
+    font-size: 31px;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 28px;
+    left: 8px;
+    width: 244px;
+    height: 19px;
+    border-radius: 50%;
+    background: #f7d8e4;
+    border: 2px solid #e9b9cc;
+}
+
+/* =========================================
+   BIRTHDAY LETTER PAGE
+========================================= */
+
+.envelope-button {
+    border: 0;
+    background: transparent;
+    color: var(--deep);
+    cursor: pointer;
+    font: 15px Arial;
+    padding: 10px;
+}
+
+.envelope {
+    display: block;
+    font-size: 90px;
+    margin-bottom: 8px;
+    transition: transform .3s;
+}
+
+.envelope-button:hover .envelope {
+    transform: translateY(-6px) rotate(-4deg);
+}
+
+.letter-card {
+    text-align: left;
+    max-width: 560px;
+    margin: 18px auto;
+    padding: 26px;
+
+    border: 1px dashed #dc9bb5;
+    border-radius: 18px;
+    background: #fff4f8;
+    color: #89516a;
+
+    font: 15px/1.8 Georgia, serif;
+    box-shadow: var(--shadow);
+}
+
+.letter-greeting,
+.letter-signoff {
+    color: #c16f91;
+    font-style: italic;
+}
+
+.letter-highlight {
+    text-align: center;
+    color: #c16f91;
+    font-style: italic;
+    font-weight: bold;
+    padding: 15px;
+    background: #fce5ef;
+    border-radius: 12px;
+}
+
+/* =========================================
+   MEMORIES PAGE
+   WIDER PAGE + 23 RECTANGLE PHOTO CARDS
+========================================= */
+
+/* Make the Memories page wider */
+
+.memories-shell {
+    width: min(96vw, 1200px);
+    max-width: 1200px;
+    padding: 38px 35px;
+    margin: 0 auto;
+}
+
+/* Wider photo gallery */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 30px auto;
+}
+
+/* Rectangle Polaroid Card */
+
+.polaroid {
+    margin: 0;
+    padding: 10px 10px 16px;
+
+    background: white;
+    border: 1px solid #f3d5e1;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 22px rgba(167, 94, 121, .15);
+
+    transform: rotate(-1deg);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+/* Keep the entire photo visible */
+
+.polaroid img {
+    width: 100%;
+    height: 260px;
+
+    object-fit: contain;
+
+    display: block;
+
+    background: #fff4f8;
+    border-radius: 4px;
+}
+
+/* Photo Captions */
+
+.polaroid figcaption {
+    padding-top: 13px;
+    text-align: center;
+    font: italic 14px Georgia, serif;
+    color: #a65c7a;
+}
+
+/* Hover Effect */
+
+.polaroid:hover {
+    transform: translateY(-5px) rotate(0deg);
+    box-shadow: 0 12px 25px rgba(167, 94, 121, .2);
+    z-index: 2;
+}
+
+/* =========================================
+   MISSING PHOTO PLACEHOLDER
+========================================= */
+
+.missing-photo {
+    min-height: 160px;
+    display: grid;
+    place-items: center;
+    background: #f9dce8;
+}
+
+.missing-photo::after {
+    content: "Add your photo here";
+    color: #a65c7a;
+    font: 12px Arial;
+}
+
+/* =========================================
+   FINAL BIRTHDAY MESSAGE
+========================================= */
+
+.closing-note {
+    font-style: italic;
+    color: #b75e83;
+    font-size: 18px;
+    line-height: 1.7;
+
+    max-width: 600px;
+    margin: 35px auto 15px;
+    padding: 20px;
+
+    background: #fff2f7;
+    border: 1px dashed #e7b1c7;
+    border-radius: 18px;
+}
+
+.closing-note h2 {
+    color: #bd6689;
+    font-size: 25px;
+}
+
+/* =========================================
+   FLOATING DECORATIONS
+========================================= */
+
+.floating-decor {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    color: #d78eaa;
+    opacity: .6;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+/* =========================================
+   HIDDEN ELEMENTS
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .memories-shell {
+        width: 98%;
+        padding: 32px 22px;
+    }
+
+    .gallery {
+        gap: 18px;
+    }
+
+    .polaroid img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .polaroid img {
+        height: 200px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 520px) {
+
+    .page-shell {
+        padding: 30px 17px;
+        border-radius: 22px;
+    }
+
+    .memories-shell {
+        width: 100%;
+        padding: 30px 12px;
+    }
+
+    .hero-photo {
+        width: 160px;
+        height: 160px;
+    }
+
+    .page-nav {
+        align-items: stretch;
+    }
+
+    .page-nav a {
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+
+    .polaroid {
+        padding: 7px 7px 12px;
+    }
+
+    .polaroid img {
+        height: 180px;
+    }
+}
+
+/* =========================================
+   SMALL PHONE RESPONSIVE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .polaroid img {
+        height: 150px;
+    }
+
+    .polaroid figcaption {
+        font-size: 12px;
+    }
+}
